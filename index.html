@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1f5f9">
+  <title>Monthly Grocery Compare</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+  <header>
+  <h1>Monthly Grocery Compare</h1>
+  <p class="lead">Type what you buy in a month and see which app costs least.</p>
+  <p id="banner" class="warning" hidden></p>
+  </header>
+
+  <div id="loader" class="box" hidden>
+    Could not load prices.json automatically. Choose it here:
+    <input type="file" id="file" accept=".json">
+  </div>
+
+  <div class="layout">
+  <section class="box" aria-labelledby="h-list">
+    <h2 id="h-list">1. Your monthly list</h2>
+    <form id="form">
+      <input id="item" list="names" placeholder="Item, e.g. rice" aria-label="Item name" autocomplete="off" required>
+      <datalist id="names"></datalist>
+      <div class="qty-wrap">
+        <input id="qty" type="number" min="0.01" step="any" inputmode="decimal" placeholder="Quantity per month" aria-label="Quantity per month" required>
+        <span id="unit"></span>
+      </div>
+      <button>Add</button>
+    </form>
+    <p id="message" role="status"></p>
+    <ul id="list"></ul>
+    <div class="tools">
+      <label>Orders per month <input id="orders" type="number" min="1" step="1" inputmode="numeric" value="4"></label>
+      <button id="clear" class="grey">Clear list</button>
+    </div>
+  </section>
+
+  <section class="box" aria-labelledby="h-result">
+    <h2 id="h-result">2. Monthly expense</h2>
+    <div id="summary"></div>
+    <div class="scroll"><table id="table"></table></div>
+  </section>
+  </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

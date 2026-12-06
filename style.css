@@ -1,0 +1,92 @@
+/* Mobile-first: base styles are for phones, media queries add space and columns for bigger screens */
+:root { --pad: clamp(12px, 3.5vw, 32px); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: var(--pad);
+  padding-left: max(var(--pad), env(safe-area-inset-left));
+  padding-right: max(var(--pad), env(safe-area-inset-right));
+  padding-bottom: max(var(--pad), env(safe-area-inset-bottom));
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(15px, 1.2vw + 12px, 18px);
+  line-height: 1.5;
+  background: #f1f5f9; color: #0f172a;
+  overflow-wrap: anywhere;
+}
+.page { max-width: 1200px; margin: 0 auto; }
+h1 { font-size: clamp(1.5rem, 4vw + 0.5rem, 2.4rem); line-height: 1.2; margin: 0.2em 0 0.3em; }
+h2 { font-size: clamp(1.15rem, 2vw + 0.6rem, 1.5rem); margin: 0 0 0.6em; }
+.lead { margin-top: 0; }
+
+.box { background: white; padding: clamp(12px, 3vw, 24px); border-radius: 12px; margin-bottom: 14px; min-width: 0; }
+.warning { background: #fef08a; padding: 10px; border-radius: 8px; font-weight: bold; }
+#message { min-height: 1.2em; margin: 8px 0; color: #b91c1c; }
+
+/* Inputs and buttons: 16px text stops iOS zooming in, 44px height is easy to tap */
+input, button { font: inherit; }
+input { padding: 10px; min-height: 44px; border: 1px solid #cbd5e1; border-radius: 8px; max-width: 100%; }
+button { padding: 10px 16px; min-height: 44px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }
+button:hover { filter: brightness(1.1); }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.grey { background: #64748b; }
+
+form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+form input, .qty-wrap input { width: 100%; }
+.qty-wrap { display: flex; align-items: center; gap: 8px; }
+#unit { min-width: 3.2em; }
+#unit:empty { display: none; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
+.tools label { display: flex; align-items: center; gap: 8px; }
+#orders { width: 5.5em; }
+
+#list { list-style: none; padding: 0; margin: 0 0 12px; }
+#list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; }
+#list li button { padding: 6px 12px; min-height: 40px; flex-shrink: 0; }
+
+.best { font-size: clamp(1.1rem, 2.5vw + 0.6rem, 1.5rem); font-weight: bold; color: #15803d; margin-bottom: 0.3em; }
+
+/* Table on phones: each item becomes a small card, the app name comes from data-label */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+tr.head { display: none; }
+table, tr, td { display: block; }
+tr { border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+td { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #e2e8f0; text-align: right; }
+td:last-child { border-bottom: 0; }
+td:first-child { display: block; font-weight: bold; background: #f8fafc; text-align: left; }
+td[data-label]::before { content: attr(data-label); color: #475569; text-align: left; }
+.low { background: #dcfce7; font-weight: bold; }
+tr.total { border: 2px solid #94a3b8; }
+tr.total td:first-child { background: #e2e8f0; }
+
+/* Tablets: normal table, form on one row */
+@media (min-width: 640px) {
+  form { grid-template-columns: 2fr 2fr auto; align-items: center; }
+  table { display: table; }
+  tr.head { display: table-row; }
+  tr { display: table-row; border: 0; margin: 0; }
+  td, th { display: table-cell; padding: 10px 8px; border-bottom: 1px solid #e2e8f0; text-align: right; }
+  th { background: #f8fafc; }
+  td:first-child, th:first-child { text-align: left; background: transparent; font-weight: normal; }
+  td:last-child { border-bottom: 1px solid #e2e8f0; }
+  td[data-label]::before { content: none; }
+  tr.total td { border-top: 2px solid #94a3b8; font-weight: bold; }
+  tr.total td:first-child { background: transparent; }
+}
+
+/* Laptops and desktops: list on the left, results on the right */
+@media (min-width: 1000px) {
+  .layout { display: grid; grid-template-columns: minmax(320px, 2fr) 3fr; gap: 20px; align-items: start; }
+  .layout .box { margin-bottom: 0; }
+  .layout .box:first-child { position: sticky; top: 16px; }
+  form { grid-template-columns: 1fr; }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  #list li { flex-direction: column; align-items: flex-start; }
+  .tools { flex-direction: column; align-items: stretch; }
+}
+
+@media print { body { background: white; } .box { box-shadow: none; border: 1px solid #ccc; } form, #clear, #list button { display: none; } }
